@@ -19,7 +19,7 @@ _server_dir = os.path.dirname(os.path.abspath(__file__))
 _repo_root = os.path.dirname(_server_dir)
 sys.path.insert(0, _repo_root)
 
-SERVER_INFO = {"name": "mediarag", "version": "0.1.24"}
+SERVER_INFO = {"name": "mediarag", "version": "0.1.25"}
 _MODERN = "2026-07-28"
 _LEGACY_VERSIONS = ("2025-11-25", "2025-06-18", "2025-03-26", "2024-11-05")
 _VER_KEY = "io.modelcontextprotocol/protocolVersion"
@@ -108,47 +108,69 @@ def _requested_version(req):
 
 def _reject_version(rid, ver):
     # UnsupportedProtocolVersionError: both data fields are required by the schema.
-    _write({"jsonrpc": "2.0", "id": rid, "error": {"code": -32022,
+    return {"jsonrpc": "2.0", "id": rid, "error": {"code": -32022,
         "message": "Unsupported protocol version",
-        "data": {"requested": ver, "supported": [_MODERN]}}})
+        "data": {"requested": ver, "supported": [_MODERN]}}}
 
 
 def _serve(method, rid, req, schemas, handlers, modern):
-    """One request in either era; `modern` only adds the resultType/cacheScope
-    fields the 2026-07-28 schema mandates — legacy responses stay byte-identical
-    to what shipped clients already parse."""
+    """One request in either era -> reply dict (None for notifications); the
+    transport (stdio loop / HTTP handler) decides how to carry it. `modern`
+    only adds the resultType/cacheScope fields the 2026-07-28 schema mandates —
+    legacy responses stay byte-identical to what shipped clients already parse."""
     era_extra = {"resultType": "complete", "cacheScope": "public", "ttlMs": 0} if modern else {}
     if method == "initialize":
         requested = (req.get("params") or {}).get("protocolVersion")
         reply = requested if requested in _LEGACY_VERSIONS else "2024-11-05"
-        _write({"jsonrpc": "2.0", "id": rid, "result": {
+        return {"jsonrpc": "2.0", "id": rid, "result": {
             "protocolVersion": reply, "capabilities": {"tools": {}},
-            "serverInfo": SERVER_INFO}})
+            "serverInfo": SERVER_INFO}}
     elif method == "notifications/initialized":
-        pass
+        return None
     elif method == "tools/list":
-        _write({"jsonrpc": "2.0", "id": rid, "result": {"tools": schemas, **era_extra}})
+        return {"jsonrpc": "2.0", "id": rid, "result": {"tools": schemas, **era_extra}}
     elif method == "tools/call":
         params = req.get("params") or {}
         name, args = params.get("name"), params.get("arguments") or {}
         if name not in handlers or not isinstance(args, dict):
-            _write({"jsonrpc": "2.0", "id": rid, "error": {"code": -32601,
-                "message": f"unknown tool: {name!r}"}})
-            return
+            return {"jsonrpc": "2.0", "id": rid, "error": {"code": -32601,
+                "message": f"unknown tool: {name!r}"}}
         try:
             result = handlers[name](**args)
-            _write({"jsonrpc": "2.0", "id": rid, "result": {"content": [
+            return {"jsonrpc": "2.0", "id": rid, "result": {"content": [
                 {"type": "text", "text": result if isinstance(result, str) else json.dumps(result)}],
-                **era_extra}})
+                **era_extra}}
         except Exception as e:
-            _write({"jsonrpc": "2.0", "id": rid, "result": {
+            return {"jsonrpc": "2.0", "id": rid, "result": {
                 "content": [{"type": "text", "text": f"error: {e}"}], "isError": True,
-                **era_extra}})
+                **era_extra}}
     elif method == "ping":
-        _write({"jsonrpc": "2.0", "id": rid, "result": {}})
+        return {"jsonrpc": "2.0", "id": rid, "result": {}}
     elif rid is not None:
-        _write({"jsonrpc": "2.0", "id": rid, "error": {
-            "code": -32601, "message": f"Method not found: {method}"}})
+        return {"jsonrpc": "2.0", "id": rid, "error": {
+            "code": -32601, "message": f"Method not found: {method}"}}
+    return None
+
+
+def route(req, schemas, handlers):
+    """Era detection shared by both transports: bad per-request versions are
+    rejected for every method; an unversioned server/discover still gets
+    answered — the result itself tells the client what we speak."""
+    method, rid = req.get("method"), req.get("id")
+    ver = _requested_version(req)
+    if ver is not None and ver != _MODERN:
+        return _reject_version(rid, ver) if rid is not None else None
+    if method == "server/discover":
+        if rid is None:
+            return None
+        return {"jsonrpc": "2.0", "id": rid, "result": {
+            "resultType": "complete", "supportedVersions": [_MODERN],
+            "capabilities": {"tools": {}},
+            "_meta": {"io.modelcontextprotocol/serverInfo": SERVER_INFO},
+            "instructions": "Local multimodal corpus memory: search and "
+                            "ingest documents, images, audio and video.",
+            "cacheScope": "public", "ttlMs": 3600000}}
+    return _serve(method, rid, req, schemas, handlers, modern=ver is not None)
 
 
 def main():
@@ -164,28 +186,9 @@ def main():
         req = _read_message()
         if req is None:
             break
-        method, rid = req.get("method"), req.get("id")
-        ver = _requested_version(req)
-
-        if method == "server/discover":
-            # The stdio backward-compat probe: an unversioned discover still
-            # gets answered — the result itself tells the client what we speak.
-            if ver is not None and ver != _MODERN:
-                if rid is not None:
-                    _reject_version(rid, ver)
-            elif rid is not None:
-                _write({"jsonrpc": "2.0", "id": rid, "result": {
-                    "resultType": "complete", "supportedVersions": [_MODERN],
-                    "capabilities": {"tools": {}},
-                    "_meta": {"io.modelcontextprotocol/serverInfo": SERVER_INFO},
-                    "instructions": "Local multimodal corpus memory: search and "
-                                    "ingest documents, images, audio and video.",
-                    "cacheScope": "public", "ttlMs": 3600000}})
-        elif ver is not None and ver != _MODERN:
-            if rid is not None:
-                _reject_version(rid, ver)
-        else:
-            _serve(method, rid, req, schemas, handlers, modern=ver is not None)
+        reply = route(req, schemas, handlers)
+        if reply is not None:
+            _write(reply)
 
 
 if __name__ == "__main__":
