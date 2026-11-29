@@ -30,6 +30,10 @@ How it runs:
   so one gateway serves all agents and the embedding model loads once.
 - Cross-client: `mcp.json` declares a stdio MCP server, so Claude Desktop,
   Cursor, and other Agent Plugins compliant clients load the same package.
+  An optional streamable-HTTP server (MCP 2026-07-28) serves the same tools:
+  `python3 scripts/mcp_http_server.py` binds loopback :8601 (stateless POST
+  `/mcp`; `MEDIARAG_HTTP_HOST`/`MEDIARAG_HTTP_PORT` override; non-loopback
+  binds require `MEDIARAG_HTTP_TOKEN`).
   Per the spec the entry uses a plugin-relative `command`
   (`./scripts/mcp_launch.py`), never a bare `python3`: portable plugins must not
   depend on `PATH` or ambient variables for resolution. That launcher is
