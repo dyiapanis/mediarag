@@ -1,4 +1,4 @@
-/* MediaRAG dashboard tab: corpus search with thumbnails + status chip.
+/* Bibliothèque dashboard tab: corpus search with thumbnails + status chip.
  * No build step — plain IIFE, React from the host SDK. */
 (function () {
   "use strict";
@@ -99,7 +99,7 @@
       h(Card, null,
         h(CardHeader, null,
           h(CardTitle, { className: "flex items-center justify-between" },
-            "MediaRAG", chip)),
+            "Bibliothèque", chip)),
       ),
       h("form", { onSubmit: run, className: "flex gap-2" },
         h(Input, {
