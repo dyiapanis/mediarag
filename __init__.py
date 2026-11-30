@@ -1,4 +1,4 @@
-"""MediaRAG plugin entry — agent-plugins 1.0, loaded as hermes_plugins.<slug>.
+"""Bibliothèque plugin entry — agent-plugins 1.0, loaded as hermes_plugins.<slug>.
 
 register(ctx) is the real loader contract: ctx.register_tool(name, toolset,
 schema={"type":"object","parameters":…}, handler, description). Handlers
@@ -20,7 +20,7 @@ from .core import config_root as _cr  # noqa: E402
 
 
 def _config_root() -> str:
-    """Root from the plugin dir's mediarag-config.yaml (delegated to the shared seam)."""
+    """Root from the plugin dir's bibliotheque-config.yaml (delegated to the shared seam)."""
     return _cr.config_root(_PLUGIN_DIR)
 
 
@@ -29,7 +29,7 @@ TOOL_ROOT = _cr.default_root(_PLUGIN_DIR)
 PYVER = f"python{sys.version_info.major}.{sys.version_info.minor}"
 
 BOOTSTRAP_HINT = (
-    "MediaRAG engine deps missing — pip install -r requirements.txt "
+    "Bibliothèque engine deps missing — pip install -r requirements.txt "
     "from the plugin directory"
 )
 
@@ -50,12 +50,12 @@ def _engine_importable() -> bool:
 
 
 def register(ctx) -> None:
-    """MediaRAG native tool registration (Hermes loader contract)."""
+    """Bibliothèque native tool registration (Hermes loader contract)."""
     # Deps arrive with the plugin install (python_dependencies / requirements.txt).
     # Nothing here edits sys.path or the process environment: this runs inside the
     # Hermes gateway, where either would leak into every other plugin.
     if not _engine_importable():
-        print(f"[mediarag] {BOOTSTRAP_HINT}")
+        print(f"[bibliotheque] {BOOTSTRAP_HINT}")
         return
 
     import json as _json
@@ -75,7 +75,7 @@ def register(ctx) -> None:
     def reg(name, desc, handler, params, required):
         ctx.register_tool(
             name=name,
-            toolset="mediarag",
+            toolset="bibliotheque",
             schema={"type": "object", "parameters": {
                 "type": "object", "properties": params, "required": required}},
             handler=_json_result(handler),
@@ -84,7 +84,7 @@ def register(ctx) -> None:
         )
 
     reg(
-        "mediarag_search",
+        "bibliotheque_search",
         "Search documents and media (hybrid: semantic + keyword/BM25): text, images, "
         "audio. Ranked hits with snippets, scores, spans, and image thumbnails.",
         _tools.tool_search,
@@ -97,15 +97,15 @@ def register(ctx) -> None:
         ["query"],
     )
     reg(
-        "mediarag_add_note",
-        "Store a text note into the MediaRAG corpus (searchable afterwards).",
+        "bibliotheque_add_note",
+        "Store a text note into the Bibliothèque corpus (searchable afterwards).",
         _tools.tool_add_note,
         {"text": {"type": "string", "description": "note text"},
          },
         ["text"],
     )
     reg(
-        "mediarag_ingest_dir",
+        "bibliotheque_ingest_dir",
         "Bulk-index a directory of documents and media (pdf, office, notes, "
         "subtitles, images, audio). Per-file errors are collected, never fatal.",
         _tools.tool_ingest_dir,
@@ -114,7 +114,7 @@ def register(ctx) -> None:
         ["path"],
     )
     reg(
-        "mediarag_add_source",
+        "bibliotheque_add_source",
         "Add one source: local file/dir, http(s) URL, or adapter scheme URI "
         "(raindrop://, pcloud://, obsidian://, rclone://backend:path).",
         _tools.tool_add_source,
@@ -123,10 +123,10 @@ def register(ctx) -> None:
         ["source"],
     )
     reg(
-        "mediarag_status",
-        "MediaRAG corpus status: row counts by kind, corpus root, adapters.",
+        "bibliotheque_status",
+        "Bibliothèque corpus status: row counts by kind, corpus root, adapters.",
         _tools.tool_status,
         {},
         [],
     )
-    print(f"[mediarag] 5 tools registered (corpus root: {TOOL_ROOT})")
+    print(f"[bibliotheque] 5 tools registered (corpus root: {TOOL_ROOT})")

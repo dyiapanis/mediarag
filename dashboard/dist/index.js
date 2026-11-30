@@ -51,7 +51,7 @@
     var st = state[0], set = state[1];
 
     SDK.hooks.useEffect(function () {
-      SDK.fetchJSON("/api/plugins/mediarag/status")
+      SDK.fetchJSON("/api/plugins/bibliotheque/status")
         .then(function (s) { set(function (p) { return Object.assign({}, p, { status: s }); }); })
         .catch(function (e) { set(function (p) { return Object.assign({}, p, { err: String(e) }); }); });
     }, []);
@@ -61,7 +61,7 @@
       var q = st.q.trim();
       if (!q) return;
       set(function (p) { return Object.assign({}, p, { busy: true, err: null }); });
-      var url = "/api/plugins/mediarag/search?q=" + encodeURIComponent(q) +
+      var url = "/api/plugins/bibliotheque/search?q=" + encodeURIComponent(q) +
         (st.kind ? "&kind=" + st.kind : "") + "&k=8";
       SDK.fetchJSON(url)
         .then(function (r) {
@@ -117,5 +117,5 @@
     );
   }
 
-  window.__HERMES_PLUGINS__.register("mediarag", App);
+  window.__HERMES_PLUGINS__.register("bibliotheque", App);
 })();

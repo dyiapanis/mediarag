@@ -45,13 +45,13 @@ try:
     check("rebind to link-local refused", urlsafe.url_problem("https://example.com/doc") is not None)
 
     # 2. private allowed still refuses metadata, even for a literal IP
-    os.environ["MEDIARAG_ALLOW_PRIVATE_URLS"] = "1"
+    os.environ["BIBLIOTHEQUE_ALLOW_PRIVATE_URLS"] = "1"
     check("metadata refused with private allowed",
           "link-local" in (urlsafe.url_problem("https://169.254.169.254/x") or ""))
     urlsafe.socket.getaddrinfo = stub_dns("192.168.1.10")
     check("private host allowed when opted in",
           urlsafe.url_problem("https://192.168.1.10/notes") is None)
-    os.environ.pop("MEDIARAG_ALLOW_PRIVATE_URLS", None)
+    os.environ.pop("BIBLIOTHEQUE_ALLOW_PRIVATE_URLS", None)
 
     # 3. IPv6 literals are bracketed for --resolve
     urlsafe.socket.getaddrinfo = stub_dns("2606:4700:4700::1111")
@@ -97,7 +97,7 @@ try:
 finally:
     urlsafe.socket.getaddrinfo = real_getaddrinfo
     urlsafe._host_is_safe_url = real_host_check
-    os.environ.pop("MEDIARAG_ALLOW_PRIVATE_URLS", None)
+    os.environ.pop("BIBLIOTHEQUE_ALLOW_PRIVATE_URLS", None)
 
 # --- malformed port is a structured refusal, not an uncaught ValueError ------
 urlsafe._host_is_safe_url = lambda: None
@@ -219,7 +219,7 @@ if shutil.which("curl"):
         return [(2, 1, 6, "", (ip, 0))]
 
     try:
-        os.environ["MEDIARAG_ALLOW_PRIVATE_URLS"] = "1"  # loopback allowed, so the test is about pinning
+        os.environ["BIBLIOTHEQUE_ALLOW_PRIVATE_URLS"] = "1"  # loopback allowed, so the test is about pinning
         urlsafe.socket.getaddrinfo = split_dns
         res = tools.fetch_url(f"http://localhost.:{port}/secret.txt")
         check("dotted host cannot escape the pin", res["code"] != "ok", res)
@@ -261,7 +261,7 @@ if shutil.which("curl"):
         srv6.shutdown()
         srv6.server_close()
         urlsafe.socket.getaddrinfo = real_getaddrinfo
-        os.environ.pop("MEDIARAG_ALLOW_PRIVATE_URLS", None)
+        os.environ.pop("BIBLIOTHEQUE_ALLOW_PRIVATE_URLS", None)
 else:
     print("SKIP real-curl dotted-host checks (curl not installed)")
 

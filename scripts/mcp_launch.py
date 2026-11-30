@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""MediaRAG MCP launcher — find an interpreter with the engine, then hand over.
+"""Bibliothèque MCP launcher — find an interpreter with the engine, then hand over.
 
 The stdio server needs numpy, onnxruntime, transformers and torch (~500 MB).
 Agent Plugins v1 gives an MCP entry a `command` token, and `python3` on someone
@@ -9,7 +9,7 @@ stdlib-only, so any python3 can start it, and it re-execs the real server under
 an interpreter that can actually import the stack.
 
 Resolution order:
-  1. $MEDIARAG_PYTHON                    explicit override, always wins
+  1. $BIBLIOTHEQUE_PYTHON                    explicit override, always wins
   2. <plugin>/.venv/bin/python          venv beside the package (created once)
   3. $PLUGIN_DATA/venv/bin/python       venv in the client-provided data dir
   4. this interpreter, if it already imports the engine
@@ -52,10 +52,10 @@ def _usable(interp: str) -> bool:
 
 
 def main() -> int:
-    data = os.environ.get("PLUGIN_DATA") or os.path.expanduser("~/.mediarag")
+    data = os.environ.get("PLUGIN_DATA") or os.path.expanduser("~/.bibliotheque")
     local = (os.path.join(REPO, ".venv", "Scripts", "python.exe") if os.name == "nt"
              else os.path.join(REPO, ".venv", "bin", "python"))
-    candidates = [os.environ.get("MEDIARAG_PYTHON", ""), local,
+    candidates = [os.environ.get("BIBLIOTHEQUE_PYTHON", ""), local,
                   _venv_python(data), sys.executable]
     for interp in candidates:
         if not _usable(interp):
@@ -73,7 +73,7 @@ def main() -> int:
     # requirements.txt, so uv lanes resolve torch 2.15.0+cpu (~210 MB, no CUDA).
     # Opt-in only: a first run pulls ~1.7 GB, which outlives most clients'
     # handshake timeout, so the default is to fail fast and legible.
-    if os.environ.get("MEDIARAG_AUTO_BOOTSTRAP") == "1" and shutil.which("uv"):
+    if os.environ.get("BIBLIOTHEQUE_AUTO_BOOTSTRAP") == "1" and shutil.which("uv"):
         os.execvp("uv", ["uv", "run", "--quiet", "--no-project", "--with-requirements", REQUIREMENTS, SERVER,
                          *sys.argv[1:]])
         return 3                                 # unreachable
@@ -82,17 +82,17 @@ def main() -> int:
     if shutil.which("uv"):
         alt = ("  or let uv own it, once:\n"
                f"    uv run --no-project --with-requirements {REQUIREMENTS} -- python -c pass\n"
-               "    (MEDIARAG_AUTO_BOOTSTRAP=1 makes this launcher do that on start)\n")
+               "    (BIBLIOTHEQUE_AUTO_BOOTSTRAP=1 makes this launcher do that on start)\n")
     else:
         alt = "  (install uv and this launcher can build the environment itself)\n"
     print(
-        "mediarag: no Python interpreter with the engine stack was found.\n"
+        "bibliotheque: no Python interpreter with the engine stack was found.\n"
         "  needs: numpy, onnxruntime, transformers, torch\n"
         f"  tried: {[c for c in candidates if c]}\n"
         "  fix, once:\n"
         f"    python3 -m venv {os.path.join(data, 'venv')}\n"
         f"    {venv} -m pip install -r {REQUIREMENTS}\n"
-        "  or point MEDIARAG_PYTHON at an interpreter that already has them.\n"
+        "  or point BIBLIOTHEQUE_PYTHON at an interpreter that already has them.\n"
         + alt +
         f"  the venv beside the package ({local}) is found automatically.",
         file=sys.stderr)

@@ -1,7 +1,7 @@
 # Matches plugin.yaml python_dependencies. huggingface_hub is direct because
 # scripts/fetch_model.py imports it.
 # CPU-index extra: on Linux PyPI torch bundles the CUDA runtime (539 MB wheel +
-# a multi-GB nvidia-cu13 dependency tree). MediaRAG inference is onnxruntime on
+# a multi-GB nvidia-cu13 dependency tree). Bibliothèque inference is onnxruntime on
 # CPU; the +cpu build from download.pytorch.org (~210 MB) carries no nvidia deps
 # and PEP 440 local versions (+cpu) sort above the plain PyPI build, so pip
 # prefers it. Windows resolves the same +cpu build (identical CPU content);

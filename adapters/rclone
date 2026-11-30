@@ -1,13 +1,13 @@
 #!/usr/bin/env python3
-"""MediaRAG source adapter: rclone://<remote>:<path> — ANY rclone-configured
+"""Bibliothèque source adapter: rclone://<remote>:<path> — ANY rclone-configured
 backend (Google Drive, OneDrive, S3, WebDAV, Dropbox, SFTP, …) in one adapter.
 
 Mechanism: `rclone copy` the subtree into a persistent local cache, then emit
 {"uri", "path"} items for indexable files (the server's native indexer decodes
-and embeds them itself). The cache is persistent (default ~/.cache/mediarag/
+and embeds them itself). The cache is persistent (default ~/.cache/bibliotheque/
 rclone/<remote>/<path>) so thumbnails and re-indexing keep working afterwards.
 
-Env: RCLONE_ADAPTER_CACHE (default ~/.cache/mediarag/rclone). rclone credentials
+Env: RCLONE_ADAPTER_CACHE (default ~/.cache/bibliotheque/rclone). rclone credentials
 come from the server's rclone environment (config file / env), same as any
 rclone invocation.
 """
@@ -35,7 +35,7 @@ def main():
         return 1
     remote_path = "/" + remote_path.lstrip("/")
     cache = os.environ.get("RCLONE_ADAPTER_CACHE",
-                           os.path.expanduser("~/.cache/mediarag/rclone"))
+                           os.path.expanduser("~/.cache/bibliotheque/rclone"))
     # Containment, not just the remote name: "../" segments (and Windows
     # backslashes) must not let remote_path escape the per-remote cache dir.
     base = os.path.realpath(os.path.join(cache, remote))

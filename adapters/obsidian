@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""MediaRAG source adapter: obsidian://<vault-path> — an Obsidian vault.
+"""Bibliothèque source adapter: obsidian://<vault-path> — an Obsidian vault.
 
 Emits {"uri", "path"} items for indexable files under the vault, skipping
 Obsidian's own config/noise (.obsidian, .trash, .DS_Store, hidden dirs, .tmp).

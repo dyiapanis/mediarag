@@ -1,7 +1,7 @@
-"""MediaRAG dashboard backend — search + status routes for the web dashboard.
+"""Bibliothèque dashboard backend — search + status routes for the web dashboard.
 
 The dashboard's plugin host runs under the dashboard process's own Python,
-which does not carry the mediarag engine deps (transformers/onnxruntime live
+which does not carry the bibliotheque engine deps (transformers/onnxruntime live
 in the installs env venvs). So this backend never imports the engine itself:
 it spawns the deployed stdio server (scripts/mcp_server.py) under a resolved
 engine interpreter and talks newline-JSON-RPC to it — the same surface agents
@@ -28,13 +28,13 @@ _proc = None  # long-lived stdio-server child (engine venv); spawned on demand
 
 
 def _root() -> str:  # pragma: no cover - exercised inside the child's tool layer
-    cfg = os.path.join(PLUGIN_DIR, "mediarag-config.yaml")
+    cfg = os.path.join(PLUGIN_DIR, "bibliotheque-config.yaml")
     if os.path.exists(cfg):
         with open(cfg, encoding="utf-8") as f:
             for line in f:
                 if line.startswith("root:"):
                     return line.split(":", 1)[1].strip().strip('"')
-    return os.environ.get("MEDIARAG_ROOT") or os.path.expanduser("~/.mediarag")
+    return os.environ.get("BIBLIOTHEQUE_ROOT") or os.path.expanduser("~/.bibliotheque")
 
 
 @functools.lru_cache(maxsize=1)
@@ -78,7 +78,7 @@ def _spawn():
     if py is None:
         raise HTTPException(
             status_code=503,
-            detail="MediaRAG engine deps not found in any installs env — "
+            detail="Bibliothèque engine deps not found in any installs env — "
                    "install the engine venv (pip install -r requirements.txt)",
         )
     _proc = subprocess.Popen(
@@ -103,7 +103,7 @@ def _rpc(method: str, params: dict, rid: int | None = 1) -> dict | None:
     while True:
         line = _proc.stdout.readline()
         if not line:
-            raise RuntimeError("mediarag stdio server exited")
+            raise RuntimeError("bibliotheque stdio server exited")
         try:
             resp = json.loads(line)
         except json.JSONDecodeError:
@@ -131,7 +131,7 @@ def _call(tool: str, args: dict) -> dict:
 
 @router.get("/status")
 async def status():
-    return await asyncio.to_thread(lambda: _call("mediarag_status", {}))
+    return await asyncio.to_thread(lambda: _call("bibliotheque_status", {}))
 
 
 @router.get("/search")
@@ -142,6 +142,6 @@ async def search(q: str, kind: str | None = None, k: int = 5):
         raise HTTPException(status_code=400, detail=f"kind must be one of {KINDS}")
     k = min(max(k, 1), 20)
     return await asyncio.to_thread(
-        lambda: _call("mediarag_search",
+        lambda: _call("bibliotheque_search",
                       {"query": q.strip(), "k": k, "include_thumbnails": True,
                        "kind": kind or None}))

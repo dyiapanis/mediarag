@@ -1,4 +1,4 @@
-"""MediaRAG search: query embed + store KNN."""
+"""Bibliothèque search: query embed + store KNN."""
 from __future__ import annotations
 
 import numpy as np

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""MediaRAG source adapter: notion://<page-or-database-id> — Notion pages as text.
+"""Bibliothèque source adapter: notion://<page-or-database-id> — Notion pages as text.
 
 Env: NOTION_TOKEN (integration secret). Stdout = one JSON line per page:
 {"uri": "notion://<page-id>", "title": <page title>, "text": <markdown-ish body>}.

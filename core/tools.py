@@ -1,4 +1,4 @@
-"""MediaRAG tool surface: the five MCP/plugin tools."""
+"""Bibliothèque tool surface: the five MCP/plugin tools."""
 from __future__ import annotations
 
 import os
@@ -16,7 +16,7 @@ _PKG_DIR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 
 
 def _config_root() -> str:
-    """Root from the package dir's mediarag-config.yaml (shared seam)."""
+    """Root from the package dir's bibliotheque-config.yaml (shared seam)."""
     return _shared_config_root(_PKG_DIR)
 
 
@@ -88,7 +88,7 @@ def tool_status(root: str | None = None, **_x) -> dict:
 
 # --- add_source lanes -------------------------------------------------------
 
-_UA = {"User-Agent": "MediaRAG/1.0"}
+_UA = {"User-Agent": "Bibliothèque/1.0"}
 
 
 _MAX_REDIRECTS = 5
@@ -300,8 +300,8 @@ def run_adapter_sink(source: str, root: str) -> dict:
 
 
 def _adapter_root() -> str:
-    """User adapters load only from the configured corpus root (mediarag-config.yaml /
-    MEDIARAG_ROOT / default), never from a per-call `root`, so a tool argument cannot
+    """User adapters load only from the configured corpus root (bibliotheque-config.yaml /
+    BIBLIOTHEQUE_ROOT / default), never from a per-call `root`, so a tool argument cannot
     choose which executables run."""
     return os.path.expanduser(DEFAULT_ROOT)
 

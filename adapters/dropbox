@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""MediaRAG source adapter: dropbox://<path-in-dropbox> — Dropbox assets via the
+"""Bibliothèque source adapter: dropbox://<path-in-dropbox> — Dropbox assets via the
 desktop client's local folder (or any local mirror).
 
 Env: DROPBOX_DIR (default: "~/Dropbox"). Item shape: {"uri", "path"} — the

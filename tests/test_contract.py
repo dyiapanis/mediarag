@@ -53,12 +53,12 @@ def _plugin_init():
     parent = os.path.dirname(REPO)
     if parent not in sys.path:
         sys.path.insert(0, parent)
-    import mediarag  # noqa: E402  — the package __init__ under test
-    return mediarag
+    import bibliotheque  # noqa: E402  — the package __init__ under test
+    return bibliotheque
 
 
 def main() -> int:
-    tmp = tempfile.mkdtemp(prefix="mediarag-contract-")
+    tmp = tempfile.mkdtemp(prefix="bibliotheque-contract-")
     root = os.path.join(tmp, "corpus")
     docs = os.path.join(tmp, "docs")
     os.makedirs(docs)
@@ -167,7 +167,7 @@ def main() -> int:
     import threading
     from core import urlsafe
     ingest.cache_dir = lambda: tmp
-    os.environ.pop("MEDIARAG_ALLOW_PRIVATE_URLS", None)
+    os.environ.pop("BIBLIOTHEQUE_ALLOW_PRIVATE_URLS", None)
     urlsafe._host_is_safe_url = lambda: None  # standalone rules
     real_run = tools.subprocess.run
     calls = []
@@ -195,14 +195,14 @@ def main() -> int:
     srv = http.server.ThreadingHTTPServer(("127.0.0.1", 0), Hops)
     threading.Thread(target=srv.serve_forever, daemon=True).start()
     base = f"http://127.0.0.1:{srv.server_address[1]}"
-    os.environ["MEDIARAG_ALLOW_PRIVATE_URLS"] = "1"
+    os.environ["BIBLIOTHEQUE_ALLOW_PRIVATE_URLS"] = "1"
     try:
         got = tools.fetch_url(base + "/ok")
         check("same-host redirect followed", got["code"] == "ok" and got["size"] == 5, str(got))
         got = tools.fetch_url(base + "/away")
         check("redirect to link-local refused", got["code"] == "blocked_url", str(got))
     finally:
-        os.environ.pop("MEDIARAG_ALLOW_PRIVATE_URLS", None)
+        os.environ.pop("BIBLIOTHEQUE_ALLOW_PRIVATE_URLS", None)
         srv.shutdown()
         tools.subprocess.run = real_run
 
@@ -299,7 +299,7 @@ def main() -> int:
     # died mid-handshake and the client only saw "Connection closed". The entry
     # now runs a stdlib-only launcher that finds a provisioned interpreter.
     mcp_json = json.load(open(os.path.join(REPO, "mcp.json")))
-    entry = mcp_json["mcpServers"]["mediarag"]
+    entry = mcp_json["mcpServers"]["bibliotheque"]
     # Spec: "A plugin that bundles an executable in the package MUST use a
     # plugin-relative command" and portable plugins must not depend on PATH.
     check("mcp.json command is plugin-relative, not a bare python3",

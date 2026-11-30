@@ -72,7 +72,7 @@ def version_surfaces() -> dict[str, str]:
     json_v = re.search(r'"version"\s*:\s*"([^"]+)"', (ROOT / "plugin.json").read_text())
     py_v = re.search(r'^version\s*=\s*"([^"]+)"', (ROOT / "pyproject.toml").read_text(), re.M)
     srv = (ROOT / "scripts" / "mcp_server.py").read_text()
-    srv_v = re.search(r'"name":\s*"mediarag",\s*"version":\s*"([^"]+)"', srv)
+    srv_v = re.search(r'"name":\s*"bibliotheque",\s*"version":\s*"([^"]+)"', srv)
     man_v = re.search(r'"version"\s*:\s*"([^"]+)"', (ROOT / "dashboard" / "manifest.json").read_text())
     server_json = (ROOT / "server.json").read_text()
     reg_v = re.search(r'^\s*"version"\s*:\s*"([^"]+)"', server_json, re.M)

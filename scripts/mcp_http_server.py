@@ -1,4 +1,4 @@
-"""MediaRAG MCP streamable-HTTP server — optional connect-only transport.
+"""Bibliothèque MCP streamable-HTTP server — optional connect-only transport.
 
 Implements the Streamable HTTP transport per MCP 2026-07-28 (latest) for the
 stateless connect-only case: one /mcp endpoint, POST carries a single JSON-RPC
@@ -10,7 +10,7 @@ apply to session/intermediary deployments (mirrored -32020 headers, 400/404
 errors) are intentionally not implemented: shortcut: this endpoint is
 loopback, connect-only, dual-era — tighten when advertising spec-complete.
 
-Loopback by default; a non-loopback bind requires MEDIARAG_HTTP_TOKEN
+Loopback by default; a non-loopback bind requires BIBLIOTHEQUE_HTTP_TOKEN
 (Authorization: Bearer ***). Host/Origin headers are checked against the bind
 host as a DNS-rebinding guard. stdlib-only, no new dependencies.
 """
@@ -33,7 +33,7 @@ _LOOPBACK = {"127.0.0.1", "::1", "localhost"}
 
 
 class Handler(BaseHTTPRequestHandler):
-    server_version = "mediarag-mcp/" + stdio.SERVER_INFO["version"]
+    server_version = "bibliotheque-mcp/" + stdio.SERVER_INFO["version"]
     protocol_version = "HTTP/1.1"
 
     def _send_json(self, payload, status=200):
@@ -137,7 +137,7 @@ class Handler(BaseHTTPRequestHandler):
         self.end_headers()
 
     def log_message(self, format, *args):  # noqa: A002 - stdlib signature
-        sys.stderr.write("[mediarag-http] %s\n" % (format % args))
+        sys.stderr.write("[bibliotheque-http] %s\n" % (format % args))
 
 
 class McpHTTPServer(ThreadingHTTPServer):
@@ -156,11 +156,11 @@ class McpHTTPServer(ThreadingHTTPServer):
 def main():
     if not stdio._bootstrap_env():
         return 1
-    host = os.environ.get("MEDIARAG_HTTP_HOST") or "127.0.0.1"
-    port = int(os.environ.get("MEDIARAG_HTTP_PORT", "8601"))
-    token = os.environ.get("MEDIARAG_HTTP_TOKEN", "")
+    host = os.environ.get("BIBLIOTHEQUE_HTTP_HOST") or "127.0.0.1"
+    port = int(os.environ.get("BIBLIOTHEQUE_HTTP_PORT", "8601"))
+    token = os.environ.get("BIBLIOTHEQUE_HTTP_TOKEN", "")
     if host not in _LOOPBACK and not token:
-        print("[mediarag] refusing non-loopback bind without MEDIARAG_HTTP_TOKEN",
+        print("[bibliotheque] refusing non-loopback bind without BIBLIOTHEQUE_HTTP_TOKEN",
               file=sys.stderr)
         return 1
 
@@ -172,7 +172,7 @@ def main():
 
     srv = McpHTTPServer((host, port), lambda req: stdio.route(req, schemas, handlers),
                         token, _LOOPBACK | {host})
-    print(f"[mediarag-http] serving MCP 2026-07-28 on http://{host}:{port}/mcp",
+    print(f"[bibliotheque-http] serving MCP 2026-07-28 on http://{host}:{port}/mcp",
           file=sys.stderr)
     try:
         srv.serve_forever()

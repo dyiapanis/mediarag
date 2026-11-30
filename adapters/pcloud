@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""MediaRAG source adapter: pcloud://<path-in-drive> — pCloud assets via the
+"""Bibliothèque source adapter: pcloud://<path-in-drive> — pCloud assets via the
 rclone FUSE mount (or any local mount point).
 
 Env: PCLOUD_MOUNT (default: "~/pCloud Drive"). Item shape: {"uri", "path"} —

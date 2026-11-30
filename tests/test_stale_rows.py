@@ -36,7 +36,7 @@ def counts(c, uri):
     return a, f, k
 
 
-root = tempfile.mkdtemp(prefix="mediarag-stale-")
+root = tempfile.mkdtemp(prefix="bibliotheque-stale-")
 try:
     corpus = os.path.join(root, "docs")
     other = os.path.join(root, "elsewhere")

@@ -4,7 +4,7 @@ Direct-run: python3 tests/test_http_protocol.py (exit 0 = all pass).
 Spawns scripts/mcp_http_server.py on a free loopback port and drives the
 transport per the spec: POST /mcp JSON in / JSON out, 202 for notifications,
 -32700 on parse error, -32600 on batching, 405 (+Allow: POST) on GET/DELETE,
-403 on foreign Host/Origin, 401 when MEDIARAG_HTTP_TOKEN is enforced — plus
+403 on foreign Host/Origin, 401 when BIBLIOTHEQUE_HTTP_TOKEN is enforced — plus
 both protocol eras over the shared route() core.
 """
 import json
@@ -32,9 +32,9 @@ def _free_port():
 class HttpServer:
     def __init__(self, token=None):
         self.port = _free_port()
-        env = dict(os.environ, MEDIARAG_HTTP_PORT=str(self.port))
+        env = dict(os.environ, BIBLIOTHEQUE_HTTP_PORT=str(self.port))
         if token:
-            env["MEDIARAG_HTTP_TOKEN"] = token
+            env["BIBLIOTHEQUE_HTTP_TOKEN"] = token
         self.proc = subprocess.Popen(
             [sys.executable, os.path.join(_ROOT, "scripts", "mcp_http_server.py")],
             stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL, env=env, cwd=_ROOT)
@@ -89,7 +89,7 @@ def main():
         check("200 discover: resultType+supportedVersions+serverInfo",
               st == 200 and r.get("resultType") == "complete"
               and r.get("supportedVersions") == [_MODERN]
-              and r.get("_meta", {}).get("io.modelcontextprotocol/serverInfo", {}).get("name") == "mediarag")
+              and r.get("_meta", {}).get("io.modelcontextprotocol/serverInfo", {}).get("name") == "bibliotheque")
 
         st, d = srv.post({"jsonrpc": "2.0", "id": 11, "method": "tools/list",
                           "params": {"_meta": {_VER_KEY: _MODERN}}})
@@ -117,7 +117,7 @@ def main():
               st == 200 and r.get("protocolVersion") == "2024-11-05" and "serverInfo" in r)
 
         st, d = srv.post({"jsonrpc": "2.0", "id": 21, "method": "tools/call",
-                          "params": {"name": "mediarag_status", "arguments": {}}})
+                          "params": {"name": "bibliotheque_status", "arguments": {}}})
         r = (d or {}).get("result", {})
         check("legacy tools/call status: real engine roundtrip",
               st == 200 and r.get("content") and not r.get("isError"))

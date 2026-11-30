@@ -1,4 +1,4 @@
-"""MediaRAG MCP stdio server — Agent Plugins v1 transport.
+"""Bibliothèque MCP stdio server — Agent Plugins v1 transport.
 
 The v1 client spawns this process per session and injects PLUGIN_ROOT/PLUGIN_DATA;
 tools dispatch into the same core tool functions the native plugin toolset registers.
@@ -19,7 +19,7 @@ _server_dir = os.path.dirname(os.path.abspath(__file__))
 _repo_root = os.path.dirname(_server_dir)
 sys.path.insert(0, _repo_root)
 
-SERVER_INFO = {"name": "mediarag", "version": "0.1.26"}
+SERVER_INFO = {"name": "bibliotheque", "version": "0.1.27"}
 _MODERN = "2026-07-28"
 _LEGACY_VERSIONS = ("2025-11-25", "2025-06-18", "2025-03-26", "2024-11-05")
 _VER_KEY = "io.modelcontextprotocol/protocolVersion"
@@ -36,7 +36,7 @@ def _bootstrap_env() -> bool:
         from core import engine  # noqa: F401
         return True
     except ImportError as ex:
-        print(f"[mediarag] engine deps missing ({ex}) — pip install -r requirements.txt",
+        print(f"[bibliotheque] engine deps missing ({ex}) — pip install -r requirements.txt",
               file=sys.stderr)
         return False
 
@@ -45,7 +45,7 @@ def _table():
     """The 5-tool table: (name, description, handler, params, required)."""
     from core import tools as T
     return [
-        ("mediarag_search",
+        ("bibliotheque_search",
          "Search documents and media by meaning: text, images, audio. Ranked hits "
          "with snippets, scores, spans, and image thumbnails.",
          T.tool_search,
@@ -55,28 +55,28 @@ def _table():
           "include_thumbnails": {"type": "boolean", "default": True},
           },
          ["query"]),
-        ("mediarag_add_note",
-         "Store a text note into the MediaRAG corpus (searchable afterwards).",
+        ("bibliotheque_add_note",
+         "Store a text note into the Bibliothèque corpus (searchable afterwards).",
          T.tool_add_note,
          {"text": {"type": "string", "description": "note text"},
           },
          ["text"]),
-        ("mediarag_ingest_dir",
+        ("bibliotheque_ingest_dir",
          "Bulk-index a directory of documents and media (pdf, office, notes, "
          "subtitles, images, audio). Per-file errors are collected, never fatal.",
          T.tool_ingest_dir,
          {"path": {"type": "string"},
           },
          ["path"]),
-        ("mediarag_add_source",
+        ("bibliotheque_add_source",
          "Add one source: local file/dir, http(s) URL, or adapter scheme URI "
          "(raindrop://, pcloud://, obsidian://, rclone://backend:path).",
          T.tool_add_source,
          {"source": {"type": "string"},
           },
          ["source"]),
-        ("mediarag_status",
-         "MediaRAG corpus status: row counts by kind, corpus root, adapters.",
+        ("bibliotheque_status",
+         "Bibliothèque corpus status: row counts by kind, corpus root, adapters.",
          T.tool_status, {}, []),
     ]
 

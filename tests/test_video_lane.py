@@ -50,7 +50,7 @@ def kinds(c, uri):
                      (uri,)).fetchall()
 
 
-root = tempfile.mkdtemp(prefix="mediarag-video-")
+root = tempfile.mkdtemp(prefix="bibliotheque-video-")
 try:
     c = store.connect(root)
     mp4 = os.path.join(root, "clip_with_audio.mp4")

@@ -24,7 +24,7 @@ def check(name, cond, detail=None):
     print(f"PASS {name}")
 
 
-root = tempfile.mkdtemp(prefix="mediarag-legacy-")
+root = tempfile.mkdtemp(prefix="bibliotheque-legacy-")
 try:
     os.makedirs(os.path.join(root, ".corpus"))
     db = os.path.join(root, ".corpus", "store.db")

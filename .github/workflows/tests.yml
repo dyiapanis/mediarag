@@ -1,5 +1,5 @@
 name: tests
-# MediaRAG check scripts are direct-run (main() + check() counters), NOT
+# Bibliothèque check scripts are direct-run (main() + check() counters), NOT
 # pytest-collectable despite the test_*.py names — CI runs them as scripts.
 on:
   push:
