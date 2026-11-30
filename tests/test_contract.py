@@ -50,11 +50,9 @@ def fake_vec(_text: str) -> np.ndarray:
 
 def _plugin_init():
     """Import the plugin as a package (its register() uses relative imports)."""
-    parent = os.path.dirname(REPO)
-    if parent not in sys.path:
-        sys.path.insert(0, parent)
-    import bibliotheque  # noqa: E402  — the package __init__ under test
-    return bibliotheque
+    sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+    import _pkg  # noqa: E402
+    return _pkg.load()
 
 
 def main() -> int:
