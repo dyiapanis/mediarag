@@ -3,7 +3,7 @@
   "label": "Bibliothèque",
   "description": "Search the local corpus: documents, images, audio and video frames.",
   "icon": "Database",
-  "version": "0.1.27",
+  "version": "0.1.28",
   "tab": {
     "path": "/bibliotheque",
     "position": "after:skills"
