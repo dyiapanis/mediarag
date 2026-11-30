@@ -1,5 +1,8 @@
 <!-- mcp-name: io.github.dyiapanis/mediarag -->
 
+> **Deprecation notice:** MediaRAG is being renamed to **Bibliothèque**. This package name stops advancing at 0.1.26 — future releases ship as `bibliotheque` at https://github.com/dyiapanis/bibliotheque . Existing corpora and stdio installs keep working.
+
+
 ![MediaRAG — one semantic index over documents, images, audio and video](assets/banner.jpg)
 
 <h2 align="center">MediaRAG</h2>
