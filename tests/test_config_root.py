@@ -13,11 +13,12 @@ try:  # pre-bind venv copies before engine prepends ~/pylibs2 (fleet env only)
 except ImportError:  # clean envs (CI) have no pylibs2 shadow to guard against
     pass
 
-# repo-root parent (= package parent) so `import bibliotheque` resolves the package __init__
-sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))))
 # package dir itself so `from core import …` resolves (test_ingest_units convention)
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
-import bibliotheque  # one package import; _config_root exercised directly below
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import _pkg  # noqa: E402
+
+bibliotheque = _pkg.load()  # one package import; _config_root exercised directly below
 
 
 def main() -> None:
