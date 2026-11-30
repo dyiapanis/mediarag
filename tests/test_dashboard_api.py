@@ -201,4 +201,15 @@ if py:
 else:
     print("SKIP real-child roundtrip: no engine env on this box")
 
+# --- interpreter-glob layouts (review finding: Windows discovery) -------------
+_posix = api._python_globs("/fake/installs")
+check("posix glob probes venv/bin/python",
+      _posix == [os.path.join("/fake/installs", "*", "environments", "*",
+                              "venv", "bin", "python")], str(_posix))
+with um.patch.object(api.os, "name", "nt"):
+    _nt = api._python_globs("/fake/installs")
+check("windows glob probes venv/Scripts/python.exe",
+      len(_nt) == 2 and _nt[1].endswith(os.path.join("venv", "Scripts", "python.exe")),
+      str(_nt))
+
 print("\nALL DASHBOARD API CHECKS PASS")

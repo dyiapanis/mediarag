@@ -37,6 +37,15 @@ def _root() -> str:  # pragma: no cover - exercised inside the child's tool laye
     return os.environ.get("BIBLIOTHEQUE_ROOT") or os.path.expanduser("~/.bibliotheque")
 
 
+def _python_globs(root: str) -> list[str]:
+    """venv interpreter paths to probe under one installs root, per-OS layout."""
+    patterns = [os.path.join(root, "*", "environments", "*", "venv", "bin", "python")]
+    if os.name == "nt":  # Windows venv layout (matches mcp_launch.py)
+        patterns.append(os.path.join(
+            root, "*", "environments", "*", "venv", "Scripts", "python.exe"))
+    return patterns
+
+
 @functools.lru_cache(maxsize=1)
 def _engine_python() -> str | None:
     """Newest installs-env venv whose python can import the engine (hashes rotate).
@@ -53,8 +62,8 @@ def _engine_python() -> str | None:
     roots.append(os.path.join(os.path.expanduser("~/.hermes"), "installs"))
     cands = []
     for root in dict.fromkeys(roots):  # dedupe, keep order
-        cands += glob.glob(os.path.join(
-            root, "*", "environments", "*", "venv", "bin", "python"))
+        for pattern in _python_globs(root):
+            cands += glob.glob(pattern)
     cands.sort(key=os.path.getmtime, reverse=True)
     for py in cands:
         try:
