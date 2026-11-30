@@ -1,4 +1,4 @@
-"""MediaRAG plugin engine: EG2 towers via the HF processor + onnxruntime.
+"""Bibliothèque plugin engine: EG2 towers via the HF processor + onnxruntime.
 
 Mirrors scripts/export_golden.py exactly (the validated reference stack).
 Parity gate: tests/bench_engine.py — cosine >= 0.999 vs goldens, all towers.
@@ -35,7 +35,7 @@ MODEL_FILES = {
 }
 
 
-_REAL = os.path.expanduser("~/.cache/mediarag/onnx-real")
+_REAL = os.path.expanduser("~/.cache/bibliotheque/onnx-real")
 
 
 def _external_escapes(onnx_dir: str) -> bool:

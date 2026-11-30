@@ -3,7 +3,7 @@ __pycache__/
 .corpus/
 sources.d/
 scripts/dev/
-mediarag-config.yaml
+bibliotheque-config.yaml
 .venv/
 /dist/
 /build/

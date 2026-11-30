@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""MediaRAG source adapter: raindrop://bookmarks — Raindrop.io bookmarks as text items.
+"""Bibliothèque source adapter: raindrop://bookmarks — Raindrop.io bookmarks as text items.
 
 Env: RAINDROP_API_TOKEN (required). Stdout = one JSON line per bookmark.
 Stdlib only; no dependencies. Community adapters follow this shape.

@@ -27,7 +27,7 @@ def check(name, cond, detail=""):
     print(f"PASS {name}")
 
 
-tmp = tempfile.mkdtemp(prefix="mediarag-sink-")
+tmp = tempfile.mkdtemp(prefix="bibliotheque-sink-")
 try:
     os.makedirs(os.path.join(tmp, "sources.d"), exist_ok=True)
     body = "# Project\n\n" + ("filler paragraph text. " * 80) + "\n\n" + \

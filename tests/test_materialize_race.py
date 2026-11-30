@@ -24,7 +24,7 @@ def check(name, cond, detail=""):
     print(f"PASS {name}")
 
 
-tmp = tempfile.mkdtemp(prefix="mediarag-race-")
+tmp = tempfile.mkdtemp(prefix="bibliotheque-race-")
 try:
     src = os.path.join(tmp, "src")
     dst = os.path.join(tmp, "dst")
@@ -65,7 +65,7 @@ finally:
 # restored rather than dst vanishing with only .old/.tmp left on disk.
 import time  # noqa: E402
 
-rollback_root = tempfile.mkdtemp(prefix="mediarag-swap-")
+rollback_root = tempfile.mkdtemp(prefix="bibliotheque-swap-")
 real_rename, real_sleep = os.rename, time.sleep
 try:
     dst = os.path.join(rollback_root, "dst")

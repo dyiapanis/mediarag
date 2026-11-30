@@ -1,0 +1,4 @@
+# Bibliothèque corpus configuration.
+# Copy to bibliotheque-config.yaml next to the plugin __init__.py.
+# Precedence: bibliotheque-config.yaml `root:` > BIBLIOTHEQUE_ROOT env > default ~/.bibliotheque
+root: ~/.bibliotheque

@@ -17,7 +17,7 @@ sys.path.insert(0, ROOT)
 
 from core import ingest, search as search_mod, store  # noqa: E402
 
-TMP_ROOT = os.path.join(os.path.expanduser("~/.cache/mediarag"), "parity-check")
+TMP_ROOT = os.path.join(os.path.expanduser("~/.cache/bibliotheque"), "parity-check")
 
 
 def cleanup():

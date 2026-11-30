@@ -2,7 +2,7 @@
 """P2 unit tests: chunk ports, store integrity, adapter discovery. No model needed.
 
 Direct-run: python3 tests/test_ingest_units.py (exit 0 = all pass).
-Adapted from the independent reviewer's probes (review_mediarag/probe.py).
+Adapted from the independent reviewer's probes (review_bibliotheque/probe.py).
 """
 import json
 import os

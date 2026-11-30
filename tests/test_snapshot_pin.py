@@ -21,7 +21,7 @@ def check(name, cond, detail=""):
     print(f"PASS {name}")
 
 
-tmp = tempfile.mkdtemp(prefix="mediarag-pin-")
+tmp = tempfile.mkdtemp(prefix="bibliotheque-pin-")
 old = os.environ.get("HF_HUB_CACHE")
 os.environ["HF_HUB_CACHE"] = tmp
 try:
@@ -51,15 +51,15 @@ finally:
     shutil.rmtree(tmp, ignore_errors=True)
 
 # $VAR forms must resolve the way huggingface_hub resolves them
-saved = {k: os.environ.get(k) for k in ("HF_HUB_CACHE", "HF_HOME", "MEDIARAG_TEST_BASE")}
+saved = {k: os.environ.get(k) for k in ("HF_HUB_CACHE", "HF_HOME", "BIBLIOTHEQUE_TEST_BASE")}
 try:
-    os.environ["MEDIARAG_TEST_BASE"] = "/opt/models"
-    os.environ["HF_HUB_CACHE"] = "$MEDIARAG_TEST_BASE/hub"
+    os.environ["BIBLIOTHEQUE_TEST_BASE"] = "/opt/models"
+    os.environ["HF_HUB_CACHE"] = "$BIBLIOTHEQUE_TEST_BASE/hub"
     os.environ.pop("HF_HOME", None)
     check("HF_HUB_CACHE expands $VAR", engine._hub_cache() == "/opt/models/hub",
           engine._hub_cache())
     os.environ.pop("HF_HUB_CACHE", None)
-    os.environ["HF_HOME"] = "$MEDIARAG_TEST_BASE/hf"
+    os.environ["HF_HOME"] = "$BIBLIOTHEQUE_TEST_BASE/hf"
     check("HF_HOME expands $VAR", engine._hub_cache() == os.path.join("/opt/models/hf", "hub"),
           engine._hub_cache())
 finally:

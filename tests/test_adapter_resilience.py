@@ -23,7 +23,7 @@ def check(name, cond, detail=None):
     print(f"PASS {name}")
 
 
-root = tempfile.mkdtemp(prefix="mediarag-adapter-")
+root = tempfile.mkdtemp(prefix="bibliotheque-adapter-")
 real_run = tools.subprocess.run
 real_embed = engine.embed_doc
 real_root = tools.DEFAULT_ROOT

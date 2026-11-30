@@ -1,14 +1,14 @@
 {
   "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
-  "name": "io.github.dyiapanis/mediarag",
-  "title": "MediaRAG",
+  "name": "io.github.dyiapanis/bibliotheque",
+  "title": "Bibliothèque",
   "description": "Local, multimodal, retrieval augmented generation across your documents, images, audio and video.",
-  "version": "0.1.26",
+  "version": "0.1.27",
   "packages": [
     {
       "registryType": "pypi",
-      "identifier": "mediarag",
-      "version": "0.1.26",
+      "identifier": "bibliotheque",
+      "version": "0.1.27",
       "transport": {
         "type": "stdio"
       }

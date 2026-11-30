@@ -1,26 +1,26 @@
-<!-- mcp-name: io.github.dyiapanis/mediarag -->
+<!-- mcp-name: io.github.dyiapanis/bibliotheque -->
 
-> **Deprecation notice:** MediaRAG is being renamed to **Bibliothèque**. This package name stops advancing at 0.1.26 — future releases ship as `bibliotheque` at https://github.com/dyiapanis/bibliotheque . Existing corpora and stdio installs keep working.
+> **Deprecation notice:** Bibliothèque is being renamed to **Bibliothèque**. This package name stops advancing at 0.1.26 — future releases ship as `bibliotheque` at https://github.com/dyiapanis/bibliotheque . Existing corpora and stdio installs keep working.
 
 
-![MediaRAG — one semantic index over documents, images, audio and video](assets/banner.jpg)
+![Bibliothèque — one semantic index over documents, images, audio and video](assets/banner.jpg)
 
-<h2 align="center">MediaRAG</h2>
+<h2 align="center">Bibliothèque</h2>
 
 <p align="center"><strong>Local, multimodal retrieval augmented generation across your documents and media.</strong></p>
 
 <p align="center">
-  <a href="https://github.com/dyiapanis/mediarag/actions/workflows/tests.yml"><img src="https://github.com/dyiapanis/mediarag/actions/workflows/tests.yml/badge.svg" alt="tests" valign="middle"></a>&nbsp;
-  <a href="https://github.com/dyiapanis/mediarag/blob/main/LICENSE"><img src="https://img.shields.io/github/license/dyiapanis/mediarag" alt="license" valign="middle"></a>&nbsp;
+  <a href="https://github.com/dyiapanis/bibliotheque/actions/workflows/tests.yml"><img src="https://github.com/dyiapanis/bibliotheque/actions/workflows/tests.yml/badge.svg" alt="tests" valign="middle"></a>&nbsp;
+  <a href="https://github.com/dyiapanis/bibliotheque/blob/main/LICENSE"><img src="https://img.shields.io/github/license/dyiapanis/bibliotheque" alt="license" valign="middle"></a>&nbsp;
   <a href="https://www.python.org/"><img src="https://img.shields.io/badge/python-3.11%2B-blue" alt="python" valign="middle"></a>&nbsp;
-  <a href="https://github.com/dyiapanis/mediarag/actions/workflows/tests.yml"><img src="https://img.shields.io/badge/platform-linux%20%7C%20macOS%20%7C%20Windows-informational" alt="platforms" valign="middle"></a>&nbsp;
+  <a href="https://github.com/dyiapanis/bibliotheque/actions/workflows/tests.yml"><img src="https://img.shields.io/badge/platform-linux%20%7C%20macOS%20%7C%20Windows-informational" alt="platforms" valign="middle"></a>&nbsp;
   <a href="https://agent-plugins.org/"><img src="https://img.shields.io/badge/agent--plugins-1.0%20compatible-8A2BE2" alt="agent plugins" valign="middle"></a>&nbsp;
-  <a href="https://hermes-agent.nousresearch.com/marketplace/mediarag"><img src="https://img.shields.io/badge/hermes-plugin%20marketplace-8A2BE2" alt="hermes" valign="middle"></a>
+  <a href="https://hermes-agent.nousresearch.com/marketplace/bibliotheque"><img src="https://img.shields.io/badge/hermes-plugin%20marketplace-8A2BE2" alt="hermes" valign="middle"></a>
 </p>
 
 ---
 
-MediaRAG indexes documents (pdf, office files, notes, html) and media (images, audio, video) into a local SQLite corpus and offers semantic search from any MCP-capable agent. Video files are indexed natively: frames sampled at
+Bibliothèque indexes documents (pdf, office files, notes, html) and media (images, audio, video) into a local SQLite corpus and offers semantic search from any MCP-capable agent. Video files are indexed natively: frames sampled at
 0.5 fps (each frame carries its timestamp and a thumbnail — picture content is
 searchable) plus the full audio track (spoken content, 11.2 s windows), so
 "which file mentions the landing", "where did I talk about it", and "find the
@@ -28,15 +28,15 @@ frame with the logo" are all the same kind of question.
 
 How it runs:
 
-- In-gateway: five native tools (`mediarag_search`, `mediarag_add_source`,
-  `mediarag_ingest_dir`, `mediarag_add_note`, `mediarag_status`) register once,
+- In-gateway: five native tools (`bibliotheque_search`, `bibliotheque_add_source`,
+  `bibliotheque_ingest_dir`, `bibliotheque_add_note`, `bibliotheque_status`) register once,
   so one gateway serves all agents and the embedding model loads once.
 - Cross-client: `mcp.json` declares a stdio MCP server, so Claude Desktop,
   Cursor, and other Agent Plugins compliant clients load the same package.
   An optional streamable-HTTP server (MCP 2026-07-28) serves the same tools:
   `python3 scripts/mcp_http_server.py` binds loopback :8601 (stateless POST
-  `/mcp`; `MEDIARAG_HTTP_HOST`/`MEDIARAG_HTTP_PORT` override; non-loopback
-  binds require `MEDIARAG_HTTP_TOKEN`).
+  `/mcp`; `BIBLIOTHEQUE_HTTP_HOST`/`BIBLIOTHEQUE_HTTP_PORT` override; non-loopback
+  binds require `BIBLIOTHEQUE_HTTP_TOKEN`).
   Per the spec the entry uses a plugin-relative `command`
   (`./scripts/mcp_launch.py`), never a bare `python3`: portable plugins must not
   depend on `PATH` or ambient variables for resolution. That launcher is
@@ -49,7 +49,7 @@ How it runs:
   python3 -m venv .venv && .venv/bin/python -m pip install -r requirements.txt
   ```
 
-  Order of preference: `$MEDIARAG_PYTHON`, the package's own `.venv/`, the
+  Order of preference: `$BIBLIOTHEQUE_PYTHON`, the package's own `.venv/`, the
   client's `$PLUGIN_DATA/venv`, then the interpreter that started it. With none
   present it exits 3 naming what's missing instead of vanishing mid-handshake.
 
@@ -60,7 +60,7 @@ How it runs:
   uv run --with-requirements requirements.txt -- python -c pass   # once
   ```
 
-  Set `MEDIARAG_AUTO_BOOTSTRAP=1` to have the launcher run that on start. It is
+  Set `BIBLIOTHEQUE_AUTO_BOOTSTRAP=1` to have the launcher run that on start. It is
   off by default: a first run pulls ~1.7 GB, longer than most clients wait.
 - Local-only: no cloud services. The corpus lives at `<root>/.corpus/store.db`.
 
@@ -75,7 +75,7 @@ kinds of question.
 | **Python** | 3.11 or newer (`requires-python >=3.11`) |
 | **OS** | Linux x86_64 · Windows 10+ x86_64 · macOS 14+ on Apple Silicon |
 | **Memory** | ~1.5 GB resident once everything is loaded — measured 834 MB after the text trunk, 1.06 GB with vision and audio added, 1.5 GB with the processor |
-| **Disk** | ~480 MB of q4 towers on first run (measured 505 MB: 174 MB text + 109 MB vision + 189 MB audio + a 32 MB tokenizer), and up to ~450 MB more if the cache stores them as symlinks and they are materialised into `~/.cache/mediarag`; the corpus then grows with whatever you index |
+| **Disk** | ~480 MB of q4 towers on first run (measured 505 MB: 174 MB text + 109 MB vision + 189 MB audio + a 32 MB tokenizer), and up to ~450 MB more if the cache stores them as symlinks and they are materialised into `~/.cache/bibliotheque`; the corpus then grows with whatever you index |
 
 **macOS is Apple Silicon only.** `onnxruntime` and `torch` publish no x86_64
 macOS wheels, and their arm64 wheels require macOS 14.0 — an Intel Mac or a
@@ -98,19 +98,19 @@ pip-installed from the declared dependencies.
 
 ## Install
 
-Two ways in; both end at the same `mediarag-mcp` stdio server.
+Two ways in; both end at the same `bibliotheque-mcp` stdio server.
 
 **As a Python package** — any MCP client, no clone:
 
 ```bash
-uvx --from git+https://github.com/dyiapanis/mediarag mediarag-mcp   # runs it
-pipx install git+https://github.com/dyiapanis/mediarag              # or: mediarag-mcp on PATH
+uvx --from git+https://github.com/dyiapanis/bibliotheque bibliotheque-mcp   # runs it
+pipx install git+https://github.com/dyiapanis/bibliotheque              # or: bibliotheque-mcp on PATH
 ```
 
 **As a plugin** — for hosts that provision dependencies from the package manifest:
 
 ```bash
-hermes plugins install dyiapanis/mediarag    # Hermes reads python_dependencies
+hermes plugins install dyiapanis/bibliotheque    # Hermes reads python_dependencies
 ```
 
 The engine needs numpy, onnxruntime, transformers and torch (~1.7 GB with the
@@ -122,8 +122,8 @@ Python dependencies: `pip install -r requirements.txt`.
 Runs on Linux, Windows and macOS 14+ on Apple Silicon — see [System
 Requirements](#system-requirements) for memory, disk and the system-tool table.
 On Windows and macOS those tools are not preinstalled; the table has the
-`winget`/`brew` commands. The corpus cache lives at `~/.cache/mediarag`
-(`%USERPROFILE%\.cache\mediarag` on Windows); adapters are python scripts run
+`winget`/`brew` commands. The corpus cache lives at `~/.cache/bibliotheque`
+(`%USERPROFILE%\.cache\bibliotheque` on Windows); adapters are python scripts run
 through the current interpreter, so they need neither the executable bit nor a
 shebang.
 
@@ -172,7 +172,7 @@ both are directly comparable.
   audio in 11.2-second windows, video frames at 0.5 fps (one vector per frame
   plus a 256 px thumbnail — indexing runs ~3 s of embed CPU per frame).
 - If the Hugging Face cache stores the ONNX shards as symlinks, they are
-  materialised once into `~/.cache/mediarag/onnx-real`: onnxruntime will not
+  materialised once into `~/.cache/bibliotheque/onnx-real`: onnxruntime will not
   load external-data blobs out of a sharded cache.
 
 The three embedders are parity-locked against the reference model — 12/12 golden
@@ -184,7 +184,7 @@ vectors at cosine 1.000000 (`tests/fixtures/golden.json`, enforced by
 No telemetry. It shells out to `curl` (http sources), `ffmpeg`, `pandoc`,
 `pdftotext`, and `rclone` when those lanes are used, and to whatever adapter
 you drop in `sources.d/`. It reads the paths you pass plus the corpus at `root`
-(`mediarag-config.yaml` `root:`, else `MEDIARAG_ROOT`, else `~/.mediarag`). The Raindrop adapter calls
+(`bibliotheque-config.yaml` `root:`, else `BIBLIOTHEQUE_ROOT`, else `~/.bibliotheque`). The Raindrop adapter calls
 `api.raindrop.io` with `RAINDROP_API_TOKEN` — optional; inside Hermes the token
 is resolved through the profile secret scope, and a missing scope does not
 inherit another profile's value.
@@ -199,9 +199,9 @@ network listener.
 
 Everything is optional and set through the environment:
 
-- `mediarag-config.yaml` — named corpus config in the plugin dir (`root:` key); wins over env and the default (see `mediarag-config.example.yaml`)
-- `MEDIARAG_ROOT` — corpus root (default: `~/.mediarag`)
-- `MEDIARAG_ALLOW_PRIVATE_URLS=1` — let `add_source` fetch loopback/private-network URLs (standalone; inside Hermes the host's `security.allow_private_urls` applies). Link-local and cloud-metadata addresses are always refused.
+- `bibliotheque-config.yaml` — named corpus config in the plugin dir (`root:` key); wins over env and the default (see `bibliotheque-config.example.yaml`)
+- `BIBLIOTHEQUE_ROOT` — corpus root (default: `~/.bibliotheque`)
+- `BIBLIOTHEQUE_ALLOW_PRIVATE_URLS=1` — let `add_source` fetch loopback/private-network URLs (standalone; inside Hermes the host's `security.allow_private_urls` applies). Link-local and cloud-metadata addresses are always refused.
 - `RAINDROP_API_TOKEN`, `NOTION_TOKEN`, `PCLOUD_MOUNT`, `OBSIDIAN_VAULT` — adapter inputs
 
 ## Adapters
@@ -214,7 +214,7 @@ box:
 - `dropbox://` — Dropbox through the desktop client's local folder, or any mirror
   (`DROPBOX_DIR` env). Skips Dropbox's own `.dropbox/` bookkeeping.
 - `rclone://remote:path` — any [rclone](https://rclone.org/) remote. Files copy
-  into a persistent cache at `~/.cache/mediarag/rclone` and index from there.
+  into a persistent cache at `~/.cache/bibliotheque/rclone` and index from there.
 - `pcloud://` — walks a locally mounted pCloud drive (`PCLOUD_MOUNT` env).
 - `obsidian://` — an Obsidian vault; skips `.obsidian/`, `.trash/`, `.git/`.
 - `raindrop://` — Raindrop.io bookmarks through the REST API
@@ -224,7 +224,7 @@ box:
   carry signed URLs that expire within an hour, so they are not indexed.
 
 To write your own adapter, drop an executable at `sources.d/<scheme>` under the
-configured corpus root (`mediarag-config.yaml` / `MEDIARAG_ROOT` / `~/.mediarag`; a
+configured corpus root (`bibliotheque-config.yaml` / `BIBLIOTHEQUE_ROOT` / `~/.bibliotheque`; a
 per-call `root` argument never adds adapters) that
 accepts `fetch <rest>` and prints one JSON object per line, either
 `{"uri","title","text"}` or `{"uri","path"}`. `status` reports the adapters it

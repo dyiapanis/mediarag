@@ -1,7 +1,7 @@
 name: publish
 # Trusted publishing (OIDC): no PyPI token is stored in this repo.
 # Requires a pending/active publisher on PyPI:
-#   Project: mediarag · Owner: dyiapanis · Repo: mediarag
+#   Project: bibliotheque · Owner: dyiapanis · Repo: bibliotheque
 #   Workflow: publish.yml · Environment: pypi
 on:
   push:

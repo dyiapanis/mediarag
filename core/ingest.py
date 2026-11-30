@@ -1,4 +1,4 @@
-"""MediaRAG ingest: walk → parse → chunk → embed → store.
+"""Bibliothèque ingest: walk → parse → chunk → embed → store.
 
 Ports the validated chunking: text = paragraphs grouped to ~1500-char blocks
 (spans 0,0); srt/vtt = consecutive cues grouped to ~600-char blocks with real
@@ -330,7 +330,7 @@ def thumb256(path: str) -> bytes | None:
 
 
 def cache_dir() -> str:
-    d = os.path.expanduser("~/.cache/mediarag")
+    d = os.path.expanduser("~/.cache/bibliotheque")
     os.makedirs(d, exist_ok=True)
     return d
 

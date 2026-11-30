@@ -1,11 +1,11 @@
 {
-  "name": "mediarag",
-  "label": "MediaRAG",
+  "name": "bibliotheque",
+  "label": "Bibliothèque",
   "description": "Search the local corpus: documents, images, audio and video frames.",
   "icon": "Database",
-  "version": "0.1.26",
+  "version": "0.1.27",
   "tab": {
-    "path": "/mediarag",
+    "path": "/bibliotheque",
     "position": "after:skills"
   },
   "api": "plugin_api.py",

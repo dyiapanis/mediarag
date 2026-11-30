@@ -1,4 +1,4 @@
-"""MediaRAG corpus store: SQLite + embeddings (f32 blobs), brute-force cosine.
+"""Bibliothèque corpus store: SQLite + embeddings (f32 blobs), brute-force cosine.
 
 Schema (the migration unit — unchanged from the validated corpus):
 assets(uri, kind, span_start, span_end, snippet, thumb, vec) UNIQUE(uri, kind, span_start).

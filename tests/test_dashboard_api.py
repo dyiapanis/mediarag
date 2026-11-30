@@ -1,4 +1,4 @@
-"""MediaRAG dashboard backend: plugin_api routes (offline) + one real-child roundtrip.
+"""Bibliothèque dashboard backend: plugin_api routes (offline) + one real-child roundtrip.
 
 Run: python tests/test_dashboard_api.py   (skips when fastapi is absent)
 """
@@ -19,10 +19,10 @@ sys.path.insert(0, ROOT)
 import importlib.machinery
 import importlib.util
 
-os.environ.setdefault("MEDIARAG_ROOT", "/tmp/phoenix-dashboard-test-corpus")
+os.environ.setdefault("BIBLIOTHEQUE_ROOT", "/tmp/phoenix-dashboard-test-corpus")
 spec = importlib.util.spec_from_file_location(
-    "mediarag_plugin_api", os.path.join(ROOT, "dashboard", "plugin_api.py"),
-    loader=importlib.machinery.SourceFileLoader("mediarag_plugin_api", os.path.join(ROOT, "dashboard", "plugin_api.py")))
+    "bibliotheque_plugin_api", os.path.join(ROOT, "dashboard", "plugin_api.py"),
+    loader=importlib.machinery.SourceFileLoader("bibliotheque_plugin_api", os.path.join(ROOT, "dashboard", "plugin_api.py")))
 assert spec is not None and spec.loader is not None
 api = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(api)
@@ -96,12 +96,12 @@ def with_child(replies, fn=None):
 # --- manifest sanity ----------------------------------------------------------
 with open(os.path.join(ROOT, "dashboard", "manifest.json")) as f:
     manifest = json.load(f)
-check("manifest name", manifest["name"] == "mediarag")
+check("manifest name", manifest["name"] == "bibliotheque")
 check("entry exists", os.path.exists(os.path.join(ROOT, "dashboard", manifest["entry"])))
 
 # --- rpc: rid-matched reply ----------------------------------------------------
 def _probe1():
-    out = api._rpc("tools/call", {"name": "mediarag_x"}, rid=37)
+    out = api._rpc("tools/call", {"name": "bibliotheque_x"}, rid=37)
     check("rpc returns rid-matched result",
           out == {"content": [{"type": "text", "text": json.dumps(FAKE_RESULTS)}]}, out)
     check("rpc wrote the request", "tools/call" in (api._proc.sent[0] if api._proc.sent else ""), api._proc.sent)
@@ -111,7 +111,7 @@ with_child(replies, _probe1)
 
 # --- _call passthrough ---------------------------------------------------------
 def _probe2():
-    out = api._call("mediarag_search", {"query": "quokka"})
+    out = api._call("bibliotheque_search", {"query": "quokka"})
     check("call passthrough", out == FAKE_RESULTS, out)
 
 replies = [rpc_reply(1, FAKE_RESULTS)]
@@ -120,7 +120,7 @@ with_child(replies, _probe2)
 # child-reported tool error surfaces as a raised error
 def _probe3():
     try:
-        api._call("mediarag_search", {})
+        api._call("bibliotheque_search", {})
         check("child tool error raises", False, "no exception")
     except RuntimeError as e:
         check("child tool error raises", "boom" in str(e), str(e))
@@ -132,7 +132,7 @@ with_child(err_reply, _probe3)
 # dead child triggers a respawn attempt (503 offline is a clean refusal)
 def _probe4():
     try:
-        api._call("mediarag_status", {})
+        api._call("bibliotheque_status", {})
     except RuntimeError:
         pass
     except HTTPException:
@@ -143,12 +143,12 @@ fake = FakeProc([rpc_reply(1, {"ok": 1})])
 fake.poll = lambda: 1  # type: ignore[method-assign]  # pretend the child died
 with um.patch.object(api, "_proc", fake), \
      um.patch.object(api, "_spawn", (lambda: respawned.__setitem__("n", respawned["n"] + 1))):
-    api._call("mediarag_status", {})
+    api._call("bibliotheque_status", {})
 check("dead child triggers respawn attempt", respawned["n"] == 1, respawned)
 
 # --- handlers (via stubbed _call) ----------------------------------------------
 with um.patch.object(api, "_call", lambda t, a: {"results": FAKE_RESULTS["results"]}
-                     if t == "mediarag_search" else {"total": 2}):
+                     if t == "bibliotheque_search" else {"total": 2}):
     hits = asyncio.run(api.search("quokka lantern", k=8))
     check("search passthrough", hits == {"results": FAKE_RESULTS["results"]}, hits)
     st = asyncio.run(api.status())

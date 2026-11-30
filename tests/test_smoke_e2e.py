@@ -52,7 +52,7 @@ def thumb_bytes(value):
 
 
 def main():
-    root = tempfile.mkdtemp(prefix="mediarag-smoke-")
+    root = tempfile.mkdtemp(prefix="bibliotheque-smoke-")
     try:
         corpus = os.path.join(root, "docs")
         os.makedirs(corpus)

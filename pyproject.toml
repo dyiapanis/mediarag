@@ -3,8 +3,8 @@ requires = ["setuptools>=68"]
 build-backend = "setuptools.build_meta"
 
 [project]
-name = "mediarag"
-version = "0.1.26"
+name = "bibliotheque"
+version = "0.1.27"
 description = "Multimodal local search over documents and media — pdf, office files, notes, images, audio and subtitles — from any MCP-capable agent."
 readme = "README.md"
 requires-python = ">=3.11"
@@ -28,16 +28,16 @@ dependencies = [
 ]
 
 [project.urls]
-Homepage = "https://github.com/dyiapanis/mediarag"
-Issues = "https://github.com/dyiapanis/mediarag/issues"
+Homepage = "https://github.com/dyiapanis/bibliotheque"
+Issues = "https://github.com/dyiapanis/bibliotheque/issues"
 
 [project.scripts]
-mediarag-mcp = "mediarag.scripts.mcp_server:main"
+bibliotheque-mcp = "bibliotheque.scripts.mcp_server:main"
 
 [tool.setuptools]
-package-dir = { mediarag = "." }
-packages = ["mediarag", "mediarag.core", "mediarag.scripts", "mediarag.adapters"]
+package-dir = { bibliotheque = "." }
+packages = ["bibliotheque", "bibliotheque.core", "bibliotheque.scripts", "bibliotheque.adapters"]
 
 [tool.setuptools.package-data]
-mediarag = ["mcp.json", "plugin.yaml", "plugin.json", "requirements.txt", "mediarag-config.example.yaml"]
-"mediarag.adapters" = ["*"]
+bibliotheque = ["mcp.json", "plugin.yaml", "plugin.json", "requirements.txt", "bibliotheque-config.example.yaml"]
+"bibliotheque.adapters" = ["*"]

@@ -3,7 +3,7 @@
 Inside Hermes the host's own SSRF check (tools.url_safety.is_safe_url) decides, so the
 user's Hermes `security.allow_private_urls` setting applies. Standalone, a local check
 with the same rules is used. Loopback/private hosts are allowed only with
-MEDIARAG_ALLOW_PRIVATE_URLS=1; link-local and cloud-metadata hosts are always refused.
+BIBLIOTHEQUE_ALLOW_PRIVATE_URLS=1; link-local and cloud-metadata hosts are always refused.
 """
 from __future__ import annotations
 
@@ -36,7 +36,7 @@ def _ip_problem(ip, allow_private: bool) -> Optional[str]:
         return None
     if (ip.is_private or ip.is_loopback or ip.is_reserved or ip.is_multicast
             or ip.is_unspecified or ip in _CGNAT):
-        return "loopback/private address (set MEDIARAG_ALLOW_PRIVATE_URLS=1 to allow)"
+        return "loopback/private address (set BIBLIOTHEQUE_ALLOW_PRIVATE_URLS=1 to allow)"
     return None
 
 
@@ -85,7 +85,7 @@ def _resolve(url: str) -> tuple[list[str], Optional[str]]:
         return [], "URL must have a plain host (no userinfo)"
     if host in _METADATA_HOSTS:
         return [], "cloud-metadata host"
-    allow_private = os.environ.get("MEDIARAG_ALLOW_PRIVATE_URLS") == "1"
+    allow_private = os.environ.get("BIBLIOTHEQUE_ALLOW_PRIVATE_URLS") == "1"
     hermes_check = None if allow_private else _host_is_safe_url()
     if hermes_check is not None and not hermes_check(url):
         return [], "blocked by Hermes URL safety policy"

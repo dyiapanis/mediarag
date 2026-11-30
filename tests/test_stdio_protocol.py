@@ -53,7 +53,7 @@ def main():
               r.get("resultType") == "complete"
               and r.get("supportedVersions") == [_MODERN]
               and "tools" in r.get("capabilities", {})
-              and r.get("_meta", {}).get("io.modelcontextprotocol/serverInfo", {}).get("name") == "mediarag")
+              and r.get("_meta", {}).get("io.modelcontextprotocol/serverInfo", {}).get("name") == "bibliotheque")
 
         tl = s.rpc("tools/list", rid=11, params={"_meta": {_VER_KEY: _MODERN}})
         r = tl.get("result", {})
