@@ -1,6 +1,6 @@
 <!-- mcp-name: io.github.dyiapanis/bibliotheque -->
 
-> **Deprecation notice:** Bibliothèque is being renamed to **Bibliothèque**. This package name stops advancing at 0.1.26 — future releases ship as `bibliotheque` at https://github.com/dyiapanis/bibliotheque . Existing corpora and stdio installs keep working.
+> **Deprecation notice:** This project was formerly **MediaRAG**. The `mediarag` package name stopped advancing at 0.1.26; development continues here as **Bibliothèque** (`bibliotheque`). Existing corpora and stdio installs keep working.
 
 
 ![Bibliothèque — one semantic index over documents, images, audio and video](assets/banner.jpg)
