@@ -6,7 +6,7 @@ import sys
 
 
 def load(name: str = "bibliotheque"):
-    repo = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+    repo = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
     if name in sys.modules:
         return sys.modules[name]
     spec = importlib.util.spec_from_file_location(
