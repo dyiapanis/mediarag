@@ -34,6 +34,17 @@ def skipped(name):
     print(f"SKIP {name}")
 
 
+# fixture paths must land where the engine looks on THIS runner, so derive
+# chromium layouts from the engine's own OS table (macOS: Library/Application
+# Support) instead of hardcoding the Linux .config layout
+_RUNNER_OS = "mac" if sys.platform == "darwin" else "linux"
+
+
+def _vendor_root(home, vendor):
+    parts = bk._CHROMIUM_DIRS[vendor][_RUNNER_OS]
+    return os.path.join(home, *parts[2:].split("/"))  # strip the "~/" prefix
+
+
 saved_env = {k: os.environ.get(k) for k in
              ("BIBLIOTHEQUE_CONFIG", "PLUGIN_ROOT", "BIBLIOTHEQUE_ROOT", "HOME")}
 for k in saved_env:
@@ -197,9 +208,9 @@ try:
     else:
         # ---- snapshot end-to-end against a fake HOME -----------------------
         fake_home = os.path.join(tmp, "home")
-        os.makedirs(os.path.join(fake_home, ".config", "google-chrome", "Default"))
-        with open(os.path.join(fake_home, ".config", "google-chrome", "Default",
-                               "Bookmarks"), "w") as fh:
+        chrome_home = _vendor_root(fake_home, "chrome")
+        os.makedirs(os.path.join(chrome_home, "Default"))
+        with open(os.path.join(chrome_home, "Default", "Bookmarks"), "w") as fh:
             fh.write(json.dumps({
                 "roots": {"bookmark_bar": {"name": "Bookmarks bar",
                                            "type": "folder",
@@ -244,9 +255,9 @@ try:
                   snap_again["written"])
 
             # empty chromium store -> 'empty', no file ever
-            os.makedirs(os.path.join(fake_home, ".config", "microsoft-edge", "Empty"))
-            with open(os.path.join(fake_home, ".config", "microsoft-edge", "Empty",
-                                   "Bookmarks"), "w") as fh:
+            edge_home = _vendor_root(fake_home, "edge")
+            os.makedirs(os.path.join(edge_home, "Empty"))
+            with open(os.path.join(edge_home, "Empty", "Bookmarks"), "w") as fh:
                 json.dump({"roots": {}}, fh)
             out3 = os.path.join(tmp, "corpus3", "bookmarks")
             snap3 = bk.snapshot(out3)
