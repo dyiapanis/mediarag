@@ -7,7 +7,7 @@
 
 <h2 align="center">Bibliothèque</h2>
 
-<p align="center"><strong>Local, multimodal retrieval augmented generation across your documents and media.</strong></p>
+<p align="center"><strong>Local, multimodal, semantic search for agents across your documents, notes, bookmarks and media.</strong></p>
 
 <p align="center">
   <a href="https://github.com/dyiapanis/bibliotheque/actions/workflows/tests.yml"><img src="https://github.com/dyiapanis/bibliotheque/actions/workflows/tests.yml/badge.svg" alt="tests" valign="middle"></a>&nbsp;
