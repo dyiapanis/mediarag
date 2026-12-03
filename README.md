@@ -200,6 +200,7 @@ network listener.
 Everything is optional and set through the environment:
 
 - `bibliotheque-config.yaml` — named corpus config in the plugin dir (`root:` key); wins over env and the default (see `bibliotheque-config.example.yaml`)
+- `bookmarks: true` in `bibliotheque-config.yaml` — opt-in: each `ingest_dir` call snapshots browser bookmarks (Firefox, Chrome/Edge/Brave/Vivaldi, Safari; strictly read-only) into `<root>/bookmarks/` markdown and indexes them with the normal pipeline. Off by default — nothing is read from any browser store unless enabled. On macOS, Safari additionally requires Full Disk Access for the process doing the read; Safari's Reading List is excluded.
 - `BIBLIOTHEQUE_ROOT` — corpus root (default: `~/.bibliotheque`)
 - `BIBLIOTHEQUE_ALLOW_PRIVATE_URLS=1` — let `add_source` fetch loopback/private-network URLs (standalone; inside Hermes the host's `security.allow_private_urls` applies). Link-local and cloud-metadata addresses are always refused.
 - `RAINDROP_API_TOKEN`, `NOTION_TOKEN`, `PCLOUD_MOUNT`, `OBSIDIAN_VAULT` — adapter inputs

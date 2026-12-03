@@ -8,8 +8,10 @@ import sys
 from . import ingest as ing
 from . import store
 from . import search as se
+from .bookmarks import snapshot as bm_snapshot
 from .urlsafe import resolve_for_fetch, url_problem  # noqa: F401  (url_problem re-exported for callers)
 
+from .config_root import bookmarks_enabled  # noqa: E402
 from .config_root import default_root as _default_root, config_root as _shared_config_root  # noqa: E402
 
 _PKG_DIR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -35,9 +37,17 @@ def tool_search(query: str, k: int = 5, root: str | None = None,
 
 
 def tool_ingest_dir(path: str, root: str | None = None, **_x) -> dict:
-    c = store.connect(_root(root))
+    root = _root(root)
+    c = store.connect(root)
     try:
-        return ing.index_dir(c, path)
+        result = ing.index_dir(c, path)
+        if bookmarks_enabled(_PKG_DIR):
+            # Opt-in bookmarks source: snapshot browser bookmarks into
+            # <root>/bookmarks/ and index them with the normal pipeline.
+            bm = bm_snapshot(os.path.join(root, "bookmarks"))
+            result["bookmarks"] = {"snapshot": bm,
+                                   "ingest": ing.index_dir(c, bm["out_dir"])}
+        return result
     finally:
         c.close()
 

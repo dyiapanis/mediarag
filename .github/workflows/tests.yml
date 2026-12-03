@@ -64,6 +64,8 @@ jobs:
         run: python tests/test_config_root.py
       - name: Config root paths (offline)
         run: python tests/test_config_root_paths.py
+      - name: Bookmarks source units (offline)
+        run: python tests/test_bookmarks.py
       - name: Legacy kw_fts schema migration (offline)
         run: python tests/test_legacy_fts.py
       - name: Dashboard backend (offline, no gateway)
@@ -114,6 +116,8 @@ jobs:
         run: python tests/test_config_root.py
       - name: Config root paths (offline)
         run: python tests/test_config_root_paths.py
+      - name: Bookmarks source units (offline)
+        run: python tests/test_bookmarks.py
       - name: Legacy kw_fts schema migration (offline)
         run: python tests/test_legacy_fts.py
       - name: Dashboard backend (offline, no gateway)
@@ -179,6 +183,8 @@ jobs:
         run: python tests/test_config_root.py
       - name: Config root paths (offline)
         run: python tests/test_config_root_paths.py
+      - name: Bookmarks source units (offline)
+        run: python tests/test_bookmarks.py
       - name: Legacy kw_fts schema migration (offline)
         run: python tests/test_legacy_fts.py
       - name: Dashboard backend (offline, no gateway)

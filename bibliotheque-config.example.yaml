@@ -2,3 +2,10 @@
 # Copy to bibliotheque-config.yaml next to the plugin __init__.py.
 # Precedence: bibliotheque-config.yaml `root:` > BIBLIOTHEQUE_ROOT env > default ~/.bibliotheque
 root: ~/.bibliotheque
+# Optional, opt-in source (personal data): when set true/1/yes/on, ingest_dir
+# snapshots browser bookmarks (Firefox, Chrome/Edge/Brave/Vivaldi, Safari;
+# read-only) into <root>/bookmarks/ and indexes them. Absent or any other
+# value = off. macOS Safari additionally requires Full Disk Access for the
+# process reading it (System Settings > Privacy & Security); Reading List is
+# not included.
+bookmarks: false
